@@ -1,7 +1,7 @@
 {
   "name": "@v0idd0/gitwhen",
-  "version": "1.0.2",
-  "description": "gitwhen — pinpoint when a string, line, or file changed in git history. Wraps git log -S, git blame, and git log --diff-filter=A with sensible defaults. Zero deps. Free forever from vøiddo.",
+  "version": "1.0.3",
+  "description": "Find when a string, line or file changed in git history. Wraps git log -S, git blame and git log --diff-filter=A with sensible defaults. No dependencies.",
   "main": "src/index.js",
   "bin": {
     "gitwhen": "./bin/gitwhen.js"
@@ -15,25 +15,16 @@
     "git-blame",
     "git-log",
     "git-pickaxe",
-    "git-archaeology",
     "change-history",
-    "code-history",
-    "cli",
-    "devtools",
-    "voiddo",
-    "git-search",
-    "history-search",
-    "when-changed",
-    "line-history",
-    "file-history",
-    "version-control",
-    "code-search",
     "blame",
-    "git-bisect-helper"
+    "file-history",
+    "line-history",
+    "cli",
+    "devtools"
   ],
   "author": "vøiddo <support@voiddo.com> (https://voiddo.com)",
   "license": "MIT",
-  "homepage": "https://tools.voiddo.com/gitwhen/?ref=gitwhen-npm",
+  "homepage": "https://tools.voiddo.com/gitwhen/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/voidd0/gitwhen.git"
@@ -56,7 +47,6 @@
     "bin",
     "src",
     "README.md",
-    "LICENSE",
-    "from-the-studio.md"
+    "LICENSE"
   ]
 }

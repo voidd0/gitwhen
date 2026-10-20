@@ -9,7 +9,7 @@
 
 ---
 
-Pinpoint *when* a string, line, or file changed in git history. Wraps `git log -S`, `git blame`, and `git log --diff-filter=A` with sensible defaults so you don't have to memorize flag combinations. Zero deps. Free forever from vøiddo.
+Pinpoint *when* a string, line, or file changed in git history. Wraps `git log -S`, `git blame`, and `git log --diff-filter=A` with sensible defaults so you don't have to memorize flag combinations. Zero deps..
 
 If you are choosing between a focused CLI and an interactive TUI, start with the live compare page: [gitwhen vs tig](https://tools.voiddo.com/gitwhen/compare/tig/?ref=gitwhen-readme).
 
@@ -17,15 +17,15 @@ If you are choosing between a focused CLI and an interactive TUI, start with the
 $ gitwhen "TODO: deprecated"
 gitwhen "TODO: deprecated"
 
- ● a3c4b18 2026-03-14 alice — drop legacy queue path
- ● 7f1e602 2025-11-08 bob   — TODO before refactor
+ ● a3c4b18 2026-03-14 alice: drop legacy queue path
+ ● 7f1e602 2025-11-08 bob: TODO before refactor
 
 2 commit(s) touched the diff.
 ```
 
 ## Why gitwhen
 
-Git already knows the answer. The problem is the question takes three different commands depending on whether you want to find when a *string* entered the codebase, when a *line* was last set, or when a *file* was first added or last deleted. You only run any of them once a quarter, so by the time you need it you've forgotten the flag soup. `git log -S "<str>" -- path/`, `git blame -L 42,42 file`, `git log --diff-filter=A --reverse -- path` — three different mental models. gitwhen is the mnemonic that wraps all three.
+Git already knows the answer. The problem is the question takes three different commands depending on whether you want to find when a *string* entered the codebase, when a *line* was last set, or when a *file* was first added or last deleted. You only run any of them once a quarter, so by the time you need it you've forgotten the flag soup. `git log -S "<str>" -- path/`, `git blame -L 42,42 file`, `git log --diff-filter=A --reverse -- path`, three different mental models. gitwhen is the mnemonic that wraps all three.
 
 ## Install
 
@@ -84,15 +84,15 @@ If you live in VS Code, GitLens does this and more. For a terminal-resident work
 
 **Performance on a 100K-commit repo?** First search is bound by `git log -S` itself (a few seconds in pathological cases). gitwhen adds <100ms of parsing on top.
 
-**Does it find renames?** For `--file` mode yes (we pass `--follow`). For string-pickaxe mode renames don't matter — the content is what's tracked.
+**Does it find renames?** For `--file` mode yes (we pass `--follow`). For string-pickaxe mode renames don't matter, the content is what's tracked.
 
 **What about `git log --all -L <line>`?** That's the "evolution of this exact line" view. It's powerful but slow on large files; gitwhen's blame mode is the snapshot ("who set this *now*"). Different question, different tool.
 
 ## Exit codes
 
-- `0` — found at least one match
-- `1` — no commits matched (empty timeline)
-- `2` — invalid arguments or not a git repo
+- `0`: found at least one match
+- `1`: no commits matched (empty timeline)
+- `2`: invalid arguments or not a git repo
 
 Wire it into a pre-commit / CI guardrail:
 
@@ -113,22 +113,10 @@ console.log(r.commits[0]);
 // { hash, short, author, email, date, subject }
 ```
 
-## More from the studio
-
-This is one tool out of many — see [`from-the-studio.md`](from-the-studio.md) for the full lineup of vøiddo products (other CLI tools, browser extensions, the studio's flagship products and games).
-
-## From the same studio
-
-- **[@v0idd0/jsonyo](https://www.npmjs.com/package/@v0idd0/jsonyo)** — JSON swiss army knife, 18 commands, zero limits
-- **[@v0idd0/envguard](https://www.npmjs.com/package/@v0idd0/envguard)** — stop shipping `.env` drift to staging
-- **[@v0idd0/depcheck](https://www.npmjs.com/package/@v0idd0/depcheck)** — find unused dependencies in one command
-- **[@v0idd0/gitstats](https://www.npmjs.com/package/@v0idd0/gitstats)** — git repo analytics, one command
-- **[View all tools →](https://voiddo.com/tools/)**
-
 ## License
 
-MIT — part of the [vøiddo](https://voiddo.com/?ref=gitwhen-studio-readme) tools collection.
+MIT: part of the [vøiddo](https://voiddo.com/?ref=gitwhen-studio-readme) tools collection.
 
 ---
 
-Built by [vøiddo](https://voiddo.com/) — a small studio shipping AI-flavoured products, free dev tools, Chrome extensions and weird browser games.
+Maintained by v0idd0.
