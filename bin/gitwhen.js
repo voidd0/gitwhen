@@ -6,7 +6,7 @@ const {
   searchString, searchRegex, blameLine, fileLifespan, parseLineSpec,
 } = require('../src/index');
 
-const HELP = `gitwhen — pinpoint when a string, line, or file changed in git history.
+const HELP = `gitwhen: find when a string, line or file changed in git history.
 
 Usage:
   gitwhen "<query>"             when did this exact string appear/disappear?
@@ -23,9 +23,9 @@ Options:
   -h, --help                    Show this help.
 
 Exit codes:
-  0  results found (or empty result + clean exit)
+  0  results found (a line lookup always exits 0 when blame works)
   1  no results found
-  2  invalid arguments / not a git repo
+  2  invalid arguments, not a git repo, or a git error
 
 Examples:
   gitwhen "TODO: deprecated"
@@ -34,6 +34,8 @@ Examples:
   gitwhen --regex "console\\.log\\(.*pii.*\\)"
   gitwhen "API_KEY" --path backend/
   gitwhen "feature_flag" --json | jq '.commits[0]'
+
+Docs and issues: https://github.com/voidd0/gitwhen
 `;
 
 function parseArgs(argv) {
@@ -52,7 +54,7 @@ function parseArgs(argv) {
   return { positional, opts };
 }
 
-const isTTY = process.stdout.isTTY;
+const isTTY = process.stdout.isTTY && !process.env.NO_COLOR;
 const C = {
   reset: isTTY ? '\x1b[0m' : '',
   dim:   isTTY ? '\x1b[2m' : '',
@@ -74,7 +76,7 @@ function printCommitLine(c, leadGlyph) {
     C.cya + c.short + C.reset + ' ' +
     C.dim + shortDate(c.date) + C.reset + ' ' +
     C.bold + c.author + C.reset + ' ' +
-    C.dim + '— ' + truncate(c.subject, 90) + C.reset);
+    C.dim + truncate(c.subject, 90) + C.reset);
 }
 
 function truncate(s, n) {

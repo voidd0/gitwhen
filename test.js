@@ -1,6 +1,3 @@
-/* gitwhen — smoke tests against the secscan repo (a known git repo on this VPS).
-   Run via: node test.js
-   Skips network/repo-dependent tests if /root/voiddo-tools/secscan is missing. */
 'use strict';
 
 const fs = require('fs');
@@ -26,7 +23,7 @@ eq('trailing colon',  parseLineSpec('foo.js:'),                   null);
 
 console.log('\nensureGitRepo:');
 {
-  const nonRepo = fs.mkdtempSync('/root/gitwhen-nonrepo-');
+  const nonRepo = fs.mkdtempSync(path.join(os.tmpdir(), 'gitwhen-nonrepo-'));
   let threw = false;
   try { ensureGitRepo(nonRepo); } catch (_) { threw = true; }
   truthy('throws outside repo',  threw);

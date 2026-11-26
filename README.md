@@ -1,31 +1,10 @@
 # gitwhen
 
-[![npm version](https://img.shields.io/npm/v/@v0idd0/gitwhen.svg?color=A0573A)](https://www.npmjs.com/package/@v0idd0/gitwhen)
-[![npm downloads](https://img.shields.io/npm/dw/@v0idd0/gitwhen.svg?color=1F1A14)](https://www.npmjs.com/package/@v0idd0/gitwhen)
-[![License: MIT](https://img.shields.io/badge/license-MIT-A0573A.svg)](LICENSE)
-[![Node ≥14](https://img.shields.io/badge/node-%E2%89%A514-1F1A14)](package.json)
+Find when a string, a line or a file changed in git history. Use it when you ask yourself which commit added a value, who set a line, or when a file appeared or was removed.
 
-**[Homepage](https://tools.voiddo.com/gitwhen/?ref=gitwhen-readme)** · **[Compare with tig](https://tools.voiddo.com/gitwhen/compare/tig/?ref=gitwhen-readme)** · **[GitHub](https://github.com/voidd0/gitwhen)** · **[npm](https://www.npmjs.com/package/@v0idd0/gitwhen)** · **[All tools](https://tools.voiddo.com/?ref=gitwhen-catalog-readme)** · **[Contact](mailto:support@voiddo.com)**
-
----
-
-Pinpoint *when* a string, line, or file changed in git history. Wraps `git log -S`, `git blame`, and `git log --diff-filter=A` with sensible defaults so you don't have to memorize flag combinations. Zero deps..
-
-If you are choosing between a focused CLI and an interactive TUI, start with the live compare page: [gitwhen vs tig](https://tools.voiddo.com/gitwhen/compare/tig/?ref=gitwhen-readme).
-
-```
-$ gitwhen "TODO: deprecated"
-gitwhen "TODO: deprecated"
-
- ● a3c4b18 2026-03-14 alice: drop legacy queue path
- ● 7f1e602 2025-11-08 bob: TODO before refactor
-
-2 commit(s) touched the diff.
-```
-
-## Why gitwhen
-
-Git already knows the answer. The problem is the question takes three different commands depending on whether you want to find when a *string* entered the codebase, when a *line* was last set, or when a *file* was first added or last deleted. You only run any of them once a quarter, so by the time you need it you've forgotten the flag soup. `git log -S "<str>" -- path/`, `git blame -L 42,42 file`, `git log --diff-filter=A --reverse -- path`, three different mental models. gitwhen is the mnemonic that wraps all three.
+[![npm](https://img.shields.io/npm/v/@v0idd0/gitwhen?color=00f6d0&labelColor=050914)](https://www.npmjs.com/package/@v0idd0/gitwhen)
+[![test](https://github.com/voidd0/gitwhen/actions/workflows/test.yml/badge.svg)](https://github.com/voidd0/gitwhen/actions/workflows/test.yml)
+[![license](https://img.shields.io/badge/license-MIT-00f6d0?labelColor=050914)](LICENSE)
 
 ## Install
 
@@ -33,90 +12,94 @@ Git already knows the answer. The problem is the question takes three different 
 npm install -g @v0idd0/gitwhen
 ```
 
+Or run it once without installing: `npx @v0idd0/gitwhen --help`. Needs Node.js 18 or newer. No dependencies, but it needs `git` on your PATH.
+
+## Example
+
+A small repo with three commits (author "demo <demo@example.com>"): `config.js` was added, then the timeout was raised, then retries changed and `notes.md` was added. Output from real runs on 2026-11-26.
+
+Which commit introduced the string `timeout = 60`?
+
+```console
+$ gitwhen "timeout = 60"
+gitwhen "timeout = 60"
+
+ ● a846bac 2026-11-10 demo Raise timeout
+
+1 commit(s) touched the diff.
+```
+
+Who last set line 2 of a file?
+
+```console
+$ gitwhen config.js:2
+gitwhen config.js:2
+
+ b13465f 2026-11-20 demo <demo@example.com>
+   More retries, add notes
+
+   │ const retries = 5;
+```
+
+When was a file added, deleted or last touched?
+
+```console
+$ gitwhen --file notes.md
+gitwhen --file notes.md
+
+ + first added
+   b13465f 2026-11-20 demo More retries, add notes
+
+ · last touched
+   b13465f 2026-11-20 demo More retries, add notes
+```
+
 ## Usage
 
-```bash
-# When did this string get added/removed?
-gitwhen "TODO: deprecated"
+```text
+gitwhen: find when a string, line or file changed in git history.
 
-# What commit last set this exact line?
-gitwhen src/server/index.ts:42
+Usage:
+  gitwhen "<query>"             when did this exact string appear/disappear?
+  gitwhen <file>:<line>         what commit last set this line?
+  gitwhen --regex "<pattern>"   regex variant of string search
+  gitwhen --file <path>         when was this file added / deleted / re-added?
+  gitwhen --path <path> "<q>"   restrict string search to one path
 
-# When was a file first added / deleted / re-added?
-gitwhen --file backend/legacy.py
+Options:
+  --json                        JSON output instead of human timeline.
+  --regex                       Treat query as regex (uses git log -G).
+  --file <path>                 File-lifespan mode: first-added, deleted, last-touched.
+  --path <path>                 Restrict string search to a path or pathspec.
+  -h, --help                    Show this help.
 
-# Regex variant
-gitwhen --regex "console\.log\(.*pii.*\)"
+Exit codes:
+  0  results found (a line lookup always exits 0 when blame works)
+  1  no results found
+  2  invalid arguments, not a git repo, or a git error
 
-# Restrict string search to a path
-gitwhen "API_KEY" --path backend/
+Examples:
+  gitwhen "TODO: deprecated"
+  gitwhen src/server/index.ts:42
+  gitwhen --file backend/legacy.py
+  gitwhen --regex "console\.log\(.*pii.*\)"
+  gitwhen "API_KEY" --path backend/
+  gitwhen "feature_flag" --json | jq '.commits[0]'
 
-# JSON for scripts
-gitwhen "feature_flag" --json | jq '.commits[0].author'
+Docs and issues: https://github.com/voidd0/gitwhen
 ```
 
-## What it does
+## Limits
 
-| Mode | Wraps | Output |
-|---|---|---|
-| `gitwhen "<query>"` | `git log --all -S "<query>"` | Every commit that introduced or removed this exact string, oldest first |
-| `gitwhen <file>:<line>` | `git blame --porcelain` | Hash, author, date, subject, line content |
-| `gitwhen --file <path>` | `git log --diff-filter=A/D` | First-added commit, every delete, re-adds, last-touched |
-| `gitwhen --regex "<re>"` | `git log --all -G <re>` | Same as string mode but regex matching on the diff |
-
-Add `--json` to any for structured output ready for `jq`.
-
-## Compared to alternatives
-
-| tool | string-pickaxe | line-blame | file-lifespan | regex on diff | install |
-|---|---|---|---|---|---|
-| gitwhen | yes | yes | yes | yes | one npm install |
-| `git log -S` | yes | no | no | no | bundled |
-| `git blame` | no | yes | no | no | bundled |
-| `git log --diff-filter` | no | no | yes | no | bundled |
-| GitLens (VS Code) | yes | yes | yes | partial | editor extension |
-
-If you live in VS Code, GitLens does this and more. For a terminal-resident workflow (server triage, code review on a remote box), gitwhen is the consolidating CLI.
-
-## FAQ
-
-**Why search across all branches by default?** Because regressions tend to live in *some* branch you forgot about. `git log -S` defaulting to current branch means "I know what reverted me" misses the obvious answer.
-
-**Performance on a 100K-commit repo?** First search is bound by `git log -S` itself (a few seconds in pathological cases). gitwhen adds <100ms of parsing on top.
-
-**Does it find renames?** For `--file` mode yes (we pass `--follow`). For string-pickaxe mode renames don't matter, the content is what's tracked.
-
-**What about `git log --all -L <line>`?** That's the "evolution of this exact line" view. It's powerful but slow on large files; gitwhen's blame mode is the snapshot ("who set this *now*"). Different question, different tool.
-
-## Exit codes
-
-- `0`: found at least one match
-- `1`: no commits matched (empty timeline)
-- `2`: invalid arguments or not a git repo
-
-Wire it into a pre-commit / CI guardrail:
-
-```bash
-gitwhen --json "OLD_DEPRECATED_API" | jq -e '.count > 0' > /dev/null && {
-  echo "OLD_DEPRECATED_API is back in your tree."
-  exit 1
-}
-```
-
-## Programmatic API
-
-```javascript
-const { searchString, blameLine, fileLifespan } = require('@v0idd0/gitwhen');
-
-const r = searchString('feature_flag', { cwd: '/path/to/repo' });
-console.log(r.commits[0]);
-// { hash, short, author, email, date, subject }
-```
+- It runs the `git` on your PATH inside the current directory, and searches all refs (`--all`).
+- A string search uses `git log -S`, which lists commits where the number of occurrences of the string changed. A commit that only moves the string is not listed. `--regex` uses `git log -G`, which lists commits whose diff has a matching line.
+- JSON output (`--json`) includes author emails. Human output shows the email only for a line lookup.
 
 ## License
 
-MIT: part of the [vøiddo](https://voiddo.com/?ref=gitwhen-studio-readme) tools collection.
+MIT, see [LICENSE](LICENSE).
 
 ---
 
-Maintained by v0idd0.
+Made by [vøiddo](https://voiddo.com/?src=gh). More command line tools: [voiddo.com/packages](https://voiddo.com/packages/?src=gh).
+We also run data scrapers for job boards, shops and ad libraries: [voiddo.com/scrapers](https://voiddo.com/scrapers/?src=gh).

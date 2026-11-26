@@ -1,7 +1,7 @@
 {
   "name": "@v0idd0/gitwhen",
-  "version": "1.0.3",
-  "description": "Find when a string, line or file changed in git history. Wraps git log -S, git blame and git log --diff-filter=A with sensible defaults. No dependencies.",
+  "version": "1.0.4",
+  "description": "Find when a string, a line or a file changed in git history. A short wrapper around git log -S, git log -G, git blame and git log --diff-filter.",
   "main": "src/index.js",
   "bin": {
     "gitwhen": "./bin/gitwhen.js"
@@ -14,34 +14,27 @@
     "git-history",
     "git-blame",
     "git-log",
-    "git-pickaxe",
-    "change-history",
+    "pickaxe",
+    "history",
     "blame",
     "file-history",
-    "line-history",
-    "cli",
-    "devtools"
+    "cli"
   ],
   "author": "vøiddo <support@voiddo.com> (https://voiddo.com)",
   "license": "MIT",
-  "homepage": "https://tools.voiddo.com/gitwhen/",
+  "homepage": "https://voiddo.com/packages/#gitwhen",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/voidd0/gitwhen.git"
   },
   "bugs": {
-    "url": "https://github.com/voidd0/gitwhen/issues",
-    "email": "support@voiddo.com"
-  },
-  "funding": {
-    "type": "individual",
-    "url": "https://voiddo.com/contact/"
+    "url": "https://github.com/voidd0/gitwhen/issues"
   },
   "publishConfig": {
     "access": "public"
   },
   "engines": {
-    "node": ">=14"
+    "node": ">=18"
   },
   "files": [
     "bin",

@@ -1,8 +1,3 @@
-// gitwhen — pinpoint when a string, line, or file changed in git history.
-// Wraps `git log -S`, `git blame`, and `git log --diff-filter=A` with
-// sensible defaults so you don't have to memorize flag combinations.
-// Zero runtime dependencies — calls system `git` via execFileSync.
-
 'use strict';
 
 const cp = require('node:child_process');
