@@ -4,7 +4,7 @@
   "description": "Find when a string, a line or a file changed in git history. A short wrapper around git log -S, git log -G, git blame and git log --diff-filter.",
   "main": "src/index.js",
   "bin": {
-    "gitwhen": "./bin/gitwhen.js"
+    "gitwhen": "bin/gitwhen.js"
   },
   "scripts": {
     "test": "node test.js"
